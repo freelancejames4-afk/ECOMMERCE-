@@ -17,7 +17,8 @@ import { CookieBanner } from './components/CookieBanner';
 import { DashboardVisual } from './components/DashboardVisual';
 import { LiveTranslatorWidget } from './components/LiveTranslatorWidget';
 import { PartnerForm } from './components/PartnerForm';
-import { COOKIE_URL, PRIVACY_URL, isRealWebUrl } from './config/constants';
+import { RevenueCalculator } from './components/RevenueCalculator';
+import { BOOKING_URL, COOKIE_URL, PRIVACY_URL, isRealWebUrl } from './config/constants';
 import { TRANSLATIONS, type Lang } from './config/translations';
 import {
   applyDeniedConsent,
@@ -39,7 +40,6 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [consentState, setConsentState] = useState<ConsentStatus>(null);
   const [cookieBannerVisible, setCookieBannerVisible] = useState(false);
-  const [highlightGuideNote, setHighlightGuideNote] = useState(false);
   const [stepsActive, setStepsActive] = useState(false);
 
   const stepsRef = useRef<HTMLDivElement | null>(null);
@@ -158,12 +158,11 @@ export default function App() {
     }
   };
 
-  const handleGuideCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleScrollToCalculator = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    setHighlightGuideNote(true);
-    const formSection = document.getElementById('pilot-form');
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: 'smooth' });
+    const calcSection = document.getElementById('calculator');
+    if (calcSection) {
+      calcSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -194,6 +193,9 @@ export default function App() {
   const cookieHref = isRealWebUrl(COOKIE_URL, 'COOKIE_URL')
     ? COOKIE_URL.trim()
     : 'https://payltr.eu/cookiebeleid/';
+  const bookingHref = isRealWebUrl(BOOKING_URL, 'BOOKING_URL')
+    ? BOOKING_URL.trim()
+    : '#pilot-form';
 
   return (
     <>
@@ -212,6 +214,9 @@ export default function App() {
             </a>
             <a href="#solution" className="nav-link">
               {dict.nav.solution}
+            </a>
+            <a href="#calculator" className="nav-link" onClick={handleScrollToCalculator}>
+              {dict.nav.calculator}
             </a>
             <a href="#revenue" className="nav-link">
               {dict.nav.revenue}
@@ -243,7 +248,13 @@ export default function App() {
                 EN
               </button>
             </div>
-            <a href="#pilot-form" className="btn btn-header" id="header-cta">
+            <a
+              href={bookingHref}
+              target="_blank"
+              rel="noopener"
+              className="btn btn-header"
+              id="header-cta"
+            >
               {dict.nav.cta}
             </a>
           </div>
@@ -267,20 +278,36 @@ export default function App() {
                 </div>
 
                 <div className="hero-actions">
-                  <a href="#pilot-form" className="btn btn-primary btn-lg">
+                  <a
+                    href={bookingHref}
+                    target="_blank"
+                    rel="noopener"
+                    className="btn btn-primary btn-lg"
+                    id="hero-booking-link"
+                  >
                     {dict.hero.ctaPrimary}
                   </a>
                   <a
-                    href="#pilot-form"
-                    id="hero-guide-link"
+                    href="#calculator"
+                    id="hero-calc-link"
                     className="btn btn-hero-secondary btn-lg"
-                    onClick={handleGuideCtaClick}
+                    onClick={handleScrollToCalculator}
                   >
                     {dict.hero.ctaSecondary}
                   </a>
                 </div>
 
                 <p className="hero-trust-line">{dict.hero.trustLine}</p>
+              </div>
+
+              {/* Page 2 Key Highlights */}
+              <div className="hero-stat-grid" aria-label="Key figures">
+                {dict.pageTwoStats.map((stat) => (
+                  <div key={stat.value} className="hero-stat-card">
+                    <span className="hero-stat-value">{stat.value}</span>
+                    <span className="hero-stat-label">{stat.label}</span>
+                  </div>
+                ))}
               </div>
 
               {/* Problem to Offer Band */}
@@ -316,6 +343,9 @@ export default function App() {
             <p className="proof-strip-text">{dict.proof.stat}</p>
           </div>
         </section>
+
+        {/* Interactive Revenue Calculator */}
+        <RevenueCalculator dict={dict} lang={lang} />
 
         {/* 02. Growth creates a financing gap */}
         <section className="section section-white" id="gap">
@@ -448,7 +478,7 @@ export default function App() {
                 dict={dict}
                 lang={lang}
                 consentState={consentState}
-                highlightGuideNote={highlightGuideNote}
+                highlightGuideNote={false}
               />
             </div>
           </div>

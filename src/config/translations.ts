@@ -13,6 +13,7 @@ export interface CopyDictionary {
   nav: {
     gap: string;
     solution: string;
+    calculator: string;
     revenue: string;
     howItWorks: string;
     cta: string;
@@ -26,6 +27,24 @@ export interface CopyDictionary {
     ctaSecondary: string;
     trustLine: string;
     illustrative: string;
+  };
+  pageTwoStats: Array<{ value: string; label: string }>;
+  calculator: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    merchantsLabel: string;
+    adoptionLabel: string;
+    dealsLabel: string;
+    volumeLabel: string;
+    tierLabel: string;
+    tierSuffix: string;
+    perDealLabel: string;
+    revenueLabel: string;
+    tier1Range: string;
+    tier2Range: string;
+    tier3Range: string;
+    disclaimer: string;
   };
   dashboard: {
     title: string;
@@ -199,20 +218,46 @@ export const TRANSLATIONS: Record<Lang, CopyDictionary> = {
     nav: {
       gap: 'Financing gap',
       solution: 'Solution',
+      calculator: 'Calculator',
       revenue: 'Revenue',
       howItWorks: 'How it works',
       cta: 'Plan a pilot call',
     },
     hero: {
       pill: 'For e-commerce platforms',
-      headlineLead: 'Your merchants are growing.',
-      headlineAccent: 'Is their financing keeping up?',
+      headlineLead: "Your merchants' transactions",
+      headlineAccent: 'are already a credit file.',
       subhead:
-        'As commerce expands, so does the need for working capital. Offer your merchants embedded financing inside your platform, and earn a new revenue line without becoming a lender.',
+        "Order data shows exactly when credit is needed and safe. One fixed repayment date. Every offer built on the merchant's own transactions.",
       ctaPrimary: 'Plan a pilot call',
-      ctaSecondary: 'Get the partner guide',
+      ctaSecondary: 'Calculate your revenue',
       trustLine: 'Built for Dutch SMEs · Up to EUR 500k · Typical decision in 24 hours',
-      illustrative: 'Illustrative',
+      illustrative: 'Example',
+    },
+    pageTwoStats: [
+      { value: '63 days', label: 'average B2B payment term in Europe (Intrum 2026)' },
+      { value: '120 days', label: 'fixed-date deferral, up to EUR 500k' },
+      { value: '24h', label: 'decision time, no personal guarantee' },
+      { value: '10-20%', label: "of PayLTR's net revenue on loans you source" },
+    ],
+    calculator: {
+      eyebrow: 'Revenue calculator',
+      heading: 'Estimate your yearly partner revenue',
+      intro:
+        'Adjust your active merchant count and expected annual adoption to see funded volume and your partner share tier.',
+      merchantsLabel: 'Active merchants',
+      adoptionLabel: 'Merchants taking funding per year',
+      dealsLabel: 'Funded deals per year',
+      volumeLabel: 'Working capital unlocked',
+      tierLabel: 'Partner share tier',
+      tierSuffix: 'tier',
+      perDealLabel: 'per deal',
+      revenueLabel: 'Estimated yearly partner revenue',
+      tier1Range: 'Under EUR 250k',
+      tier2Range: 'EUR 250k – 1M',
+      tier3Range: 'Above EUR 1M',
+      disclaimer:
+        'Estimate only, based on an average loan of EUR 7,000. The partner share is calculated on Net Revenue actually received by PayLTR per Eligible Loan, not on the loan principal.',
     },
     dashboard: {
       title: 'Dashboard',
@@ -439,20 +484,46 @@ export const TRANSLATIONS: Record<Lang, CopyDictionary> = {
     nav: {
       gap: 'Financieringskloof',
       solution: 'Oplossing',
+      calculator: 'Calculator',
       revenue: 'Verdienkansen',
       howItWorks: 'Zo werkt het',
       cta: 'Plan een pilotgesprek',
     },
     hero: {
       pill: 'Voor e-commerceplatforms',
-      headlineLead: 'Je merchants groeien.',
-      headlineAccent: 'Groeit hun financiering mee?',
+      headlineLead: 'De transacties van je merchants',
+      headlineAccent: 'zijn al een kredietdossier.',
       subhead:
-        'Met meer handel groeit ook de behoefte aan werkkapitaal. Bied je merchants financiering aan binnen je eigen platform en verdien een nieuwe inkomstenstroom, zonder zelf kredietverstrekker te worden.',
+        'Orderdata laat precies zien wanneer krediet nodig en verantwoord is. Eén vaste aflossingsdatum. Elk aanbod gebouwd op de eigen transacties van de merchant.',
       ctaPrimary: 'Plan een pilotgesprek',
-      ctaSecondary: 'Download de partnergids',
+      ctaSecondary: 'Bereken je opbrengst',
       trustLine: 'Gebouwd voor het Nederlandse mkb · Tot EUR 500k · Meestal binnen 24 uur een besluit',
-      illustrative: 'Ter illustratie',
+      illustrative: 'Voorbeeld',
+    },
+    pageTwoStats: [
+      { value: '63 dagen', label: 'gemiddelde B2B-betaaltermijn in Europa (Intrum 2026)' },
+      { value: '120 dagen', label: 'vaste uitsteltermijn, tot EUR 500k' },
+      { value: '24 uur', label: 'beslistijd, geen persoonlijke borgstelling' },
+      { value: '10-20%', label: "van PayLTR's netto-omzet op leningen die jij aanbrengt" },
+    ],
+    calculator: {
+      eyebrow: 'Opbrengstcalculator',
+      heading: 'Bereken je jaarlijkse partneropbrengst',
+      intro:
+        'Pas het aantal actieve merchants en het verwachte jaarlijkse gebruik aan om het gefinancierde volume en jouw staffel te zien.',
+      merchantsLabel: 'Actieve merchants',
+      adoptionLabel: 'Merchants die per jaar financiering afnemen',
+      dealsLabel: 'Gefinancierde leningen per jaar',
+      volumeLabel: 'Vrijgespeeld werkkapitaal',
+      tierLabel: 'Partner-aandeelstaffel',
+      tierSuffix: 'staffel',
+      perDealLabel: 'per lening',
+      revenueLabel: 'Geschatte jaarlijkse partneropbrengst',
+      tier1Range: 'Onder EUR 250k',
+      tier2Range: 'EUR 250k – 1M',
+      tier3Range: 'Boven EUR 1M',
+      disclaimer:
+        'Alleen een schatting, gebaseerd op een gemiddelde lening van EUR 7.000. Het partneraandeel wordt berekend over de netto-omzet die PayLTR daadwerkelijk ontvangt per kwalificerende lening, niet over de hoofdsom van de lening.',
     },
     dashboard: {
       title: 'Dashboard',

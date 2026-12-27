@@ -54,8 +54,7 @@ export function detectInitialLang(): Lang {
   const saved = readStoredLang();
   if (saved) return saved;
 
-  const browserLang = (navigator.language || '').toLowerCase();
-  return browserLang.indexOf('nl') === 0 ? 'nl' : 'en';
+  return 'en';
 }
 
 export function ensureConsentModeDefault(): void {
