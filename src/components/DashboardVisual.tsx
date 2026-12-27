@@ -5,11 +5,11 @@ interface DashboardVisualProps {
 }
 
 const BAR_HEIGHT_CLASSES = [
-  'h-[38%] dash-bar',
-  'h-[52%] dash-bar',
-  'h-[46%] dash-bar',
-  'h-[64%] dash-bar',
-  'h-[30%] dash-bar dash-bar-warn',
+  'h-[48%] dash-bar',
+  'h-[62%] dash-bar',
+  'h-[54%] dash-bar',
+  'h-[42%] dash-bar',
+  'h-[26%] dash-bar dash-bar-warn',
   'h-[76%] dash-bar dash-bar-active',
   'h-[88%] dash-bar dash-bar-active',
   'h-[96%] dash-bar dash-bar-active',
@@ -38,15 +38,15 @@ export function DashboardVisual({ dict }: DashboardVisualProps) {
 
             <div className="dash-body">
               <div className="dash-header-row">
-                <span className="dash-merchant">{dashboard.merchantName}</span>
-                <span className="dash-period">{dashboard.periodLabel}</span>
+                <span className="dash-merchant">{dashboard.headerTitle}</span>
+                <span className="dash-period">{dashboard.alertLabel}</span>
               </div>
 
               <div className="dash-grid">
                 <div className="dash-panel">
                   <span className="dash-panel-label">{dashboard.cashSignalLabel}</span>
                   <span className="dash-panel-value">{dashboard.cashSignalValue}</span>
-                  <span className="dash-panel-meta">{dashboard.cashSignalMeta}</span>
+                  <span className="dash-panel-meta">{dashboard.alertText}</span>
                   <div className="dash-bars" aria-hidden="true">
                     {BAR_HEIGHT_CLASSES.map((cls, idx) => (
                       <span key={idx} className={cls} />
@@ -57,7 +57,9 @@ export function DashboardVisual({ dict }: DashboardVisualProps) {
                 <div className="dash-panel dash-panel-accent">
                   <span className="dash-panel-label">{dashboard.pauseLabel}</span>
                   <span className="dash-panel-value">{dashboard.pauseValue}</span>
-                  <span className="dash-panel-meta">{dashboard.pauseMeta}</span>
+                  <span className="dash-panel-meta">
+                    {dashboard.offerAmount} — {dashboard.offerSuffix}
+                  </span>
                 </div>
               </div>
 
@@ -65,13 +67,12 @@ export function DashboardVisual({ dict }: DashboardVisualProps) {
                 <div>
                   <div className="dash-offer-label">{dashboard.offerLabel}</div>
                   <div className="dash-offer-amount">{dashboard.offerAmount}</div>
-                  <div className="dash-offer-meta">{dashboard.offerTerm}</div>
+                  <div className="dash-offer-meta">{dashboard.offerSuffix}</div>
                 </div>
                 <div className="dash-offer-right">
-                  <span className="dash-badge">{dashboard.decisionBadge}</span>
-                  <span className="dash-rev-chip">
-                    {dashboard.revenueLabel}: {dashboard.revenueValue}
-                  </span>
+                  <a href="#pilot-form" className="btn btn-primary dash-action-btn">
+                    {dashboard.cta}
+                  </a>
                 </div>
               </div>
             </div>

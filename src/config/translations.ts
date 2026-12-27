@@ -1,5 +1,10 @@
 export type Lang = 'en' | 'nl';
 
+export interface BandItem {
+  title: string;
+  body: string;
+}
+
 export interface CopyDictionary {
   metaTitle: string;
   metaDescription: string;
@@ -11,10 +16,8 @@ export interface CopyDictionary {
   dashboardAlt: string;
   cookieDialogAriaLabel: string;
   nav: {
-    gap: string;
-    solution: string;
+    advantage: string;
     calculator: string;
-    revenue: string;
     howItWorks: string;
     cta: string;
   };
@@ -22,13 +25,36 @@ export interface CopyDictionary {
     pill: string;
     headlineLead: string;
     headlineAccent: string;
-    subhead: string;
+    subheadPrefix: string;
+    subheadHighlight1: string;
+    subheadMiddle: string;
+    subheadHighlight2: string;
+    subheadSuffix: string;
     ctaPrimary: string;
     ctaSecondary: string;
     trustLine: string;
     illustrative: string;
   };
-  pageTwoStats: Array<{ value: string; label: string }>;
+  dashboard: {
+    title: string;
+    headerTitle: string;
+    alertLabel: string;
+    alertText: string;
+    offerLabel: string;
+    offerAmount: string;
+    offerSuffix: string;
+    cta: string;
+    cashSignalLabel: string;
+    cashSignalValue: string;
+    pauseLabel: string;
+    pauseValue: string;
+  };
+  band: {
+    problemTitle: string;
+    problemItems: [BandItem, BandItem, BandItem];
+    offerTitle: string;
+    offerItems: [BandItem, BandItem, BandItem];
+  };
   calculator: {
     eyebrow: string;
     heading: string;
@@ -46,63 +72,6 @@ export interface CopyDictionary {
     tier3Range: string;
     disclaimer: string;
   };
-  dashboard: {
-    title: string;
-    merchantName: string;
-    periodLabel: string;
-    cashSignalLabel: string;
-    cashSignalValue: string;
-    cashSignalMeta: string;
-    pauseLabel: string;
-    pauseValue: string;
-    pauseMeta: string;
-    offerLabel: string;
-    offerAmount: string;
-    offerTerm: string;
-    decisionBadge: string;
-    revenueLabel: string;
-    revenueValue: string;
-  };
-  band: {
-    problemTitle: string;
-    problemItems: [string, string, string];
-    offerTitle: string;
-    offerItems: [string, string, string];
-  };
-  proof: {
-    stat: string;
-  };
-  gap: {
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    cards: [string, string, string, string];
-    limitationsTitle: string;
-    limitationsBody: string;
-  };
-  solution: {
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    cards: [
-      { title: string; body: string },
-      { title: string; body: string },
-      { title: string; body: string },
-      { title: string; body: string },
-    ];
-  };
-  revenue: {
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    cards: [
-      { title: string; body: string },
-      { title: string; body: string },
-      { title: string; body: string },
-      { title: string; body: string },
-    ];
-    closing: string;
-  };
   steps: {
     eyebrow: string;
     heading: string;
@@ -116,6 +85,7 @@ export interface CopyDictionary {
     eyebrow: string;
     heading: string;
     body: string;
+    button: string;
   };
   form: {
     title: string;
@@ -204,42 +174,86 @@ export interface CopyDictionary {
 
 export const TRANSLATIONS: Record<Lang, CopyDictionary> = {
   en: {
-    metaTitle: 'PayLTR partner offer: embedded financing for e-commerce platforms',
+    metaTitle: 'PayLTR | Your merchants are growing. Is their cashflow keeping up?',
     metaDescription:
-      'As commerce expands, so does the need for working capital. Offer your merchants embedded financing inside your platform, and earn a new revenue line without becoming a lender.',
-    ogTitle: 'PayLTR partner offer: embedded financing for e-commerce platforms',
+      'Combine real-time cashflow triggers, live accounting sync, and embedded working capital with up to 120 days before the first repayment—so your merchants can fund inventory and ads on time without you becoming a lender.',
+    ogTitle: 'PayLTR | Your merchants are growing. Is their cashflow keeping up?',
     ogDescription:
-      'As commerce expands, so does the need for working capital. Offer your merchants embedded financing inside your platform, and earn a new revenue line without becoming a lender.',
+      'Combine real-time cashflow triggers, live accounting sync, and embedded working capital with up to 120 days before the first repayment—so your merchants can fund inventory and ads on time without you becoming a lender.',
     brandAriaLabel: 'PayLTR home',
     navAriaLabel: 'Page navigation',
     langSwitchAriaLabel: 'Language switch',
-    dashboardAlt: 'PayLTR dashboard: a cash-flow signal and a 120-day payment pause',
+    dashboardAlt:
+      'PayLTR dashboard example: live cashflow trigger for Apex E-Commerce B.V. with € 35.000 working capital offer and first repayment in 120 days',
     cookieDialogAriaLabel: 'Cookie preferences',
     nav: {
-      gap: 'Financing gap',
-      solution: 'Solution',
-      calculator: 'Calculator',
-      revenue: 'Revenue',
+      advantage: 'Advantage',
       howItWorks: 'How it works',
+      calculator: 'Calculator',
       cta: 'Plan a pilot call',
     },
     hero: {
-      pill: 'For e-commerce platforms',
-      headlineLead: "Your merchants' transactions",
-      headlineAccent: 'are already a credit file.',
-      subhead:
-        "Order data shows exactly when credit is needed and safe. One fixed repayment date. Every offer built on the merchant's own transactions.",
+      pill: 'For e-commerce platforms & ecosystems',
+      headlineLead: 'Your merchants are growing.',
+      headlineAccent: 'Is their cashflow keeping up?',
+      subheadPrefix: 'Combine ',
+      subheadHighlight1: 'real-time cashflow triggers',
+      subheadMiddle: ', live accounting sync, and embedded working capital with ',
+      subheadHighlight2: 'up to 120 days before the first repayment',
+      subheadSuffix:
+        '—so your merchants can fund inventory and ads on time without you becoming a lender.',
       ctaPrimary: 'Plan a pilot call',
-      ctaSecondary: 'Calculate your revenue',
-      trustLine: 'Built for Dutch SMEs · Up to EUR 500k · Typical decision in 24 hours',
+      ctaSecondary: 'Calculate your revenue →',
+      trustLine:
+        'Built for Dutch SMEs · Live Bank & Accounting Sync · Up to 120 Days Payment Pause · Up to EUR 500k (24h Decision)',
       illustrative: 'Example',
     },
-    pageTwoStats: [
-      { value: '63 days', label: 'average B2B payment term in Europe (Intrum 2026)' },
-      { value: '120 days', label: 'fixed-date deferral, up to EUR 500k' },
-      { value: '24h', label: 'decision time, no personal guarantee' },
-      { value: '10-20%', label: "of PayLTR's net revenue on loans you source" },
-    ],
+    dashboard: {
+      title: 'Dashboard',
+      headerTitle: 'Live Cashflow Trigger — Apex E-Commerce B.V.',
+      alertLabel: 'Alert',
+      alertText: 'Projected inventory & ad-spend shortfall of -€ 28.500 in 18 days.',
+      offerLabel: 'Available Offer',
+      offerAmount: 'Unlock € 35.000 working capital',
+      offerSuffix: 'First repayment in 120 days.',
+      cta: 'Activate Funding →',
+      cashSignalLabel: 'Shortfall detected',
+      cashSignalValue: '-€ 28.500',
+      pauseLabel: 'First repayment',
+      pauseValue: '120 days',
+    },
+    band: {
+      problemTitle: 'The Problem (The Working Capital Gap)',
+      problemItems: [
+        {
+          title: '1. Inventory & Supplier Prepayments:',
+          body: 'Merchants pay suppliers weeks or months before stock arrives and sells through.',
+        },
+        {
+          title: '2. Ad-Spend & Seasonal Peaks:',
+          body: 'Scaling Meta, Google, or Q4 campaigns requires upfront cash before payout cycles clear.',
+        },
+        {
+          title: '3. Reactive, Late Financing:',
+          body: 'Without live visibility, merchants apply too late when cash is already tight.',
+        },
+      ],
+      offerTitle: 'The Solution (The PayLTR Advantage)',
+      offerItems: [
+        {
+          title: '1. Live Bank & Accounting Sync:',
+          body: 'PayLTR connects to bank and accounting software to spot cashflow dips weeks in advance.',
+        },
+        {
+          title: '2. Up to 120 Days Before First Repayment:',
+          body: 'Merchants access up to EUR 500k with up to 120 days deferral—selling stock before repaying.',
+        },
+        {
+          title: '3. Zero Lending Risk for Your Platform:',
+          body: 'Embed natively and earn recurring revenue share while PayLTR handles underwriting and routing.',
+        },
+      ],
+    },
     calculator: {
       eyebrow: 'Revenue calculator',
       heading: 'Estimate your yearly partner revenue',
@@ -259,127 +273,29 @@ export const TRANSLATIONS: Record<Lang, CopyDictionary> = {
       disclaimer:
         'Estimate only, based on an average loan of EUR 7,000. The partner share is calculated on Net Revenue actually received by PayLTR per Eligible Loan, not on the loan principal.',
     },
-    dashboard: {
-      title: 'Dashboard',
-      merchantName: 'Merchant Overview · B.V.',
-      periodLabel: 'Working Capital Forecast',
-      cashSignalLabel: 'Cash-flow signal',
-      cashSignalValue: 'Peak inventory cycle ahead',
-      cashSignalMeta: 'Supplier invoices precede expected sales revenue',
-      pauseLabel: 'First repayment deferral',
-      pauseValue: 'Up to 120 days',
-      pauseMeta: 'Followed by 12 or 24 month terms for eligible SMEs',
-      offerLabel: 'Embedded working capital offer',
-      offerAmount: 'Up to EUR 500,000',
-      offerTerm: 'AI-powered credit assessment',
-      decisionBadge: 'Typical decision: 24h',
-      revenueLabel: 'Partner revenue share',
-      revenueValue: 'Up to 20%',
-    },
-    band: {
-      problemTitle: 'The problem',
-      problemItems: [
-        'More sales do not always mean more available cash',
-        'Inventory, suppliers and advertising need capital before revenue arrives',
-        'Cash advances can reduce the cash left to reinvest',
-      ],
-      offerTitle: 'The offer',
-      offerItems: [
-        'Working capital for inventory, suppliers, marketing and expansion',
-        'For eligible businesses: up to 120 days before the first repayment, then 12 or 24 months',
-        'Earn up to 20% revenue share, without becoming a lender',
-      ],
-    },
-    proof: {
-      stat: '25.3% of Dutch invoices were paid late in 2025 (Altares)',
-    },
-    gap: {
-      eyebrow: '02 · The financing gap',
-      heading: 'Growth creates a financing gap',
-      intro:
-        'More sales do not always mean more available cash. As merchants grow, they need capital to:',
-      cards: [
-        'Purchase inventory before peak sales periods',
-        'Pay suppliers and manage operational costs',
-        'Invest in advertising and customer acquisition',
-        'Expand into new markets and sales channels',
-      ],
-      limitationsTitle: 'Existing financing models have limitations',
-      limitationsBody:
-        'Traditional financing can involve lengthy processes and extensive documentation. Merchant Cash Advances offer faster access to capital, but revenue-linked repayments can reduce the cash available for operations and reinvestment. Merchants need financing options that consider their broader financial position, not just sales volume.',
-    },
-    solution: {
-      eyebrow: '03 · The solution',
-      heading: 'Give merchants more ways to finance growth',
-      intro:
-        'Embedded financing can help bridge the gap between commercial growth and available working capital.',
-      cards: [
-        {
-          title: 'Working capital:',
-          body: 'financing options to support inventory, suppliers, marketing and expansion.',
-        },
-        {
-          title: 'Flexible repayment structures:',
-          body: 'eligible businesses may receive up to 120 days before their first repayment, with repayment terms of 12 or 24 months depending on the product.',
-        },
-        {
-          title: 'AI-powered credit assessment:',
-          body: 'data-driven assessment based on relevant financial information.',
-        },
-        {
-          title: 'Financial intelligence:',
-          body: 'financial insights that help merchants understand their financial position beyond sales figures alone.',
-        },
-      ],
-    },
-    revenue: {
-      eyebrow: '04 · Commercial value',
-      heading: 'Turn merchant relationships into new revenue opportunities',
-      intro:
-        'Instead of relying exclusively on subscriptions, transaction fees or software revenue, platforms can participate in the value generated through financial services.',
-      cards: [
-        {
-          title: 'Additional income:',
-          body: 'earn an agreed share of qualifying financing revenue.',
-        },
-        {
-          title: 'Higher merchant value:',
-          body: 'support merchants beyond their core commerce activities.',
-        },
-        {
-          title: 'Stronger retention:',
-          body: 'build a broader and more relevant platform proposition.',
-        },
-        {
-          title: 'New differentiation:',
-          body: 'extend commerce capabilities into financial services.',
-        },
-      ],
-      closing:
-        'The commercial model can scale with merchant adoption and successful financing activity.',
-    },
     steps: {
-      eyebrow: '05 · How it works',
-      heading: 'Live in three steps.',
+      eyebrow: 'How it works',
+      heading: 'How It Works',
       items: [
         {
-          title: 'Integrate once.',
-          body: 'Embedded widget or API.',
+          title: 'Step 1 — Connect & Monitor:',
+          body: 'Merchants link their bank and accounting tools in 2 minutes inside your platform.',
         },
         {
-          title: 'Offer in context.',
-          body: 'Merchants see offers based on their own platform data.',
+          title: 'Step 2 — Automated Cashflow Trigger:',
+          body: 'PayLTR detects an upcoming inventory or ad-spend gap and surfaces a pre-qualified working capital offer.',
         },
         {
-          title: 'Earn on every funded loan.',
-          body: 'Paid within 15 days after PayLTR receives the funds.',
+          title: 'Step 3 — Fund & Defer for up to 120 Days:',
+          body: 'Typical decision within 24 hours; repayments only start after up to 120 days.',
         },
       ],
     },
     cta: {
-      eyebrow: '06 · Get started',
-      heading: 'Extend your platform beyond commerce',
-      body: 'Your platform already supports how merchants operate and grow. The next opportunity is to support how they finance that growth. PayLTR provides the embedded financial infrastructure behind that opportunity, without requiring your platform to become a lender or build its own lending operation.',
+      eyebrow: 'Get started',
+      heading: 'Turn merchant cashflow bottlenecks into platform growth.',
+      body: 'Launch a low-friction pilot with zero balance-sheet exposure and give your merchants the breathing room to scale.',
+      button: 'Plan a pilot call',
     },
     form: {
       title: 'Plan a pilot call',
@@ -470,42 +386,86 @@ export const TRANSLATIONS: Record<Lang, CopyDictionary> = {
     },
   },
   nl: {
-    metaTitle: 'PayLTR partneraanbod: embedded financiering voor e-commerceplatforms',
+    metaTitle: 'PayLTR | Je merchants groeien. Groeit hun cashflow mee?',
     metaDescription:
-      'Met meer handel groeit ook de behoefte aan werkkapitaal. Bied je merchants financiering aan binnen je eigen platform en verdien een nieuwe inkomstenstroom, zonder zelf kredietverstrekker te worden.',
-    ogTitle: 'PayLTR partneraanbod: embedded financiering voor e-commerceplatforms',
+      'Combineer realtime cashflow-triggers, live boekhoudkoppeling en embedded werkkapitaal met tot 120 dagen vóór de eerste aflossing—zodat je merchants voorraad en advertenties op tijd kunnen financieren zonder dat jij kredietverstrekker wordt.',
+    ogTitle: 'PayLTR | Je merchants groeien. Groeit hun cashflow mee?',
     ogDescription:
-      'Met meer handel groeit ook de behoefte aan werkkapitaal. Bied je merchants financiering aan binnen je eigen platform en verdien een nieuwe inkomstenstroom, zonder zelf kredietverstrekker te worden.',
+      'Combineer realtime cashflow-triggers, live boekhoudkoppeling en embedded werkkapitaal met tot 120 dagen vóór de eerste aflossing—zodat je merchants voorraad en advertenties op tijd kunnen financieren zonder dat jij kredietverstrekker wordt.',
     brandAriaLabel: 'PayLTR startpagina',
     navAriaLabel: 'Paginanavigatie',
     langSwitchAriaLabel: 'Taalkeuze',
-    dashboardAlt: 'PayLTR dashboard: een cashflowsignaal en 120 dagen betaaluitstel',
+    dashboardAlt:
+      'PayLTR dashboardvoorbeeld: live cashflow-trigger voor Apex E-Commerce B.V. met € 35.000 werkkapitaal en eerste aflossing over 120 dagen',
     cookieDialogAriaLabel: 'Cookievoorkeuren',
     nav: {
-      gap: 'Financieringskloof',
-      solution: 'Oplossing',
-      calculator: 'Calculator',
-      revenue: 'Verdienkansen',
+      advantage: 'Voordeel',
       howItWorks: 'Zo werkt het',
+      calculator: 'Calculator',
       cta: 'Plan een pilotgesprek',
     },
     hero: {
-      pill: 'Voor e-commerceplatforms',
-      headlineLead: 'De transacties van je merchants',
-      headlineAccent: 'zijn al een kredietdossier.',
-      subhead:
-        'Orderdata laat precies zien wanneer krediet nodig en verantwoord is. Eén vaste aflossingsdatum. Elk aanbod gebouwd op de eigen transacties van de merchant.',
+      pill: 'Voor e-commerceplatforms & ecosystemen',
+      headlineLead: 'Je merchants groeien.',
+      headlineAccent: 'Groeit hun cashflow mee?',
+      subheadPrefix: 'Combineer ',
+      subheadHighlight1: 'realtime cashflow-triggers',
+      subheadMiddle: ', live boekhoudkoppeling en embedded werkkapitaal met ',
+      subheadHighlight2: 'tot 120 dagen vóór de eerste aflossing',
+      subheadSuffix:
+        '—zodat je merchants voorraad en advertenties op tijd kunnen financieren zonder dat jij kredietverstrekker wordt.',
       ctaPrimary: 'Plan een pilotgesprek',
-      ctaSecondary: 'Bereken je opbrengst',
-      trustLine: 'Gebouwd voor het Nederlandse mkb · Tot EUR 500k · Meestal binnen 24 uur een besluit',
+      ctaSecondary: 'Bereken je opbrengst →',
+      trustLine:
+        'Gebouwd voor het Nederlandse mkb · Live bank- & boekhoudkoppeling · Tot 120 dagen betaalpauze · Tot EUR 500k (24u besluit)',
       illustrative: 'Voorbeeld',
     },
-    pageTwoStats: [
-      { value: '63 dagen', label: 'gemiddelde B2B-betaaltermijn in Europa (Intrum 2026)' },
-      { value: '120 dagen', label: 'vaste uitsteltermijn, tot EUR 500k' },
-      { value: '24 uur', label: 'beslistijd, geen persoonlijke borgstelling' },
-      { value: '10-20%', label: "van PayLTR's netto-omzet op leningen die jij aanbrengt" },
-    ],
+    dashboard: {
+      title: 'Dashboard',
+      headerTitle: 'Live cashflow-trigger — Apex E-Commerce B.V.',
+      alertLabel: 'Melding',
+      alertText: 'Verwacht voorraad- en advertentietekort van -€ 28.500 over 18 dagen.',
+      offerLabel: 'Beschikbaar aanbod',
+      offerAmount: 'Speel € 35.000 werkkapitaal vrij',
+      offerSuffix: 'Eerste aflossing over 120 dagen.',
+      cta: 'Financiering activeren →',
+      cashSignalLabel: 'Tekort gedetecteerd',
+      cashSignalValue: '-€ 28.500',
+      pauseLabel: 'Eerste aflossing',
+      pauseValue: '120 dagen',
+    },
+    band: {
+      problemTitle: 'Het probleem (de werkkapitaalkloof)',
+      problemItems: [
+        {
+          title: '1. Vooruitbetaling van voorraad & leveranciers:',
+          body: 'Merchants betalen leveranciers weken of maanden voordat de voorraad binnenkomt en verkocht wordt.',
+        },
+        {
+          title: '2. Advertentiebudget & seizoenspieken:',
+          body: 'Het opschalen van Meta-, Google- of Q4-campagnes vraagt vooraf kapitaal voordat uitbetalingen binnen zijn.',
+        },
+        {
+          title: '3. Reactieve, late financiering:',
+          body: 'Zonder live inzicht vragen merchants pas financiering aan wanneer de cashflow al krap is.',
+        },
+      ],
+      offerTitle: 'De oplossing (het PayLTR-voordeel)',
+      offerItems: [
+        {
+          title: '1. Live bank- & boekhoudkoppeling:',
+          body: 'PayLTR koppelt met bank- en boekhoudsoftware om cashflowdips weken vooruit te signaleren.',
+        },
+        {
+          title: '2. Tot 120 dagen vóór de eerste aflossing:',
+          body: 'Merchants krijgen toegang tot EUR 500k met tot 120 dagen uitstel—eerst voorraad verkopen, dan aflossen.',
+        },
+        {
+          title: '3. Geen kredietrisico voor jouw platform:',
+          body: 'Integreer native en verdien doorlopende revenue share terwijl PayLTR de beoordeling en routering regelt.',
+        },
+      ],
+    },
     calculator: {
       eyebrow: 'Opbrengstcalculator',
       heading: 'Bereken je jaarlijkse partneropbrengst',
@@ -525,127 +485,29 @@ export const TRANSLATIONS: Record<Lang, CopyDictionary> = {
       disclaimer:
         'Alleen een schatting, gebaseerd op een gemiddelde lening van EUR 7.000. Het partneraandeel wordt berekend over de netto-omzet die PayLTR daadwerkelijk ontvangt per kwalificerende lening, niet over de hoofdsom van de lening.',
     },
-    dashboard: {
-      title: 'Dashboard',
-      merchantName: 'Merchant Overzicht · B.V.',
-      periodLabel: 'Werkkapitaalprognose',
-      cashSignalLabel: 'Cashflowsignaal',
-      cashSignalValue: 'Inkooppiek op komst',
-      cashSignalMeta: 'Leveranciersfacturen komen vóór de verwachte omzet',
-      pauseLabel: 'Uitstel eerste aflossing',
-      pauseValue: 'Tot 120 dagen',
-      pauseMeta: 'Daarna 12 of 24 maanden voor kwalificerende bedrijven',
-      offerLabel: 'Embedded werkkapitaalaanbod',
-      offerAmount: 'Tot EUR 500.000',
-      offerTerm: 'AI-ondersteunde kredietbeoordeling',
-      decisionBadge: 'Meestal binnen 24 uur',
-      revenueLabel: 'Partner revenue share',
-      revenueValue: 'Tot 20%',
-    },
-    band: {
-      problemTitle: 'Het probleem',
-      problemItems: [
-        'Meer omzet betekent niet altijd meer beschikbaar geld',
-        'Voorraad, leveranciers en advertenties vragen kapitaal voordat de omzet binnenkomt',
-        'Een cash advance kan het geld verminderen dat overblijft om te herinvesteren',
-      ],
-      offerTitle: 'Het aanbod',
-      offerItems: [
-        'Werkkapitaal voor voorraad, leveranciers, marketing en uitbreiding',
-        'Voor kwalificerende bedrijven: tot 120 dagen uitstel vóór de eerste aflossing, daarna 12 of 24 maanden',
-        'Verdien tot 20% revenue share, zonder zelf kredietverstrekker te worden',
-      ],
-    },
-    proof: {
-      stat: '25,3% van de Nederlandse facturen werd in 2025 te laat betaald (Altares)',
-    },
-    gap: {
-      eyebrow: '02 · De financieringskloof',
-      heading: 'Groei creëert een financieringskloof',
-      intro:
-        'Meer omzet betekent niet altijd meer beschikbaar geld. Naarmate merchants groeien, hebben ze kapitaal nodig om:',
-      cards: [
-        'Voorraad in te kopen vóór drukke verkoopperiodes',
-        'Leveranciers te betalen en operationele kosten te beheren',
-        'Te investeren in advertenties en klantacquisitie',
-        'Uit te breiden naar nieuwe markten en verkoopkanalen',
-      ],
-      limitationsTitle: 'Bestaande financieringsvormen hebben beperkingen',
-      limitationsBody:
-        'Traditionele financiering kan lange processen en veel documentatie vragen. Merchant cash advances geven sneller toegang tot kapitaal, maar aflossing die aan de omzet gekoppeld is, kan het geld verminderen dat beschikbaar is voor de bedrijfsvoering en voor herinvestering. Merchants hebben financiering nodig die kijkt naar hun bredere financiële positie, niet alleen naar omzet.',
-    },
-    solution: {
-      eyebrow: '03 · De oplossing',
-      heading: 'Geef merchants meer manieren om groei te financieren',
-      intro:
-        'Embedded financiering kan de kloof dichten tussen commerciële groei en beschikbaar werkkapitaal.',
-      cards: [
-        {
-          title: 'Werkkapitaal:',
-          body: 'financieringsopties voor voorraad, leveranciers, marketing en uitbreiding.',
-        },
-        {
-          title: 'Flexibele aflossing:',
-          body: 'kwalificerende bedrijven kunnen tot 120 dagen uitstel krijgen vóór de eerste aflossing, met een looptijd van 12 of 24 maanden, afhankelijk van het product.',
-        },
-        {
-          title: 'AI-ondersteunde kredietbeoordeling:',
-          body: 'databeoordeling op basis van relevante financiële informatie.',
-        },
-        {
-          title: 'Financiële inzichten:',
-          body: 'inzichten die merchants helpen hun financiële positie te begrijpen, verder dan alleen omzetcijfers.',
-        },
-      ],
-    },
-    revenue: {
-      eyebrow: '04 · Commerciële waarde',
-      heading: 'Maak van merchantrelaties nieuwe verdienkansen',
-      intro:
-        'In plaats van alleen te leunen op abonnementen, transactiekosten of software-omzet, kunnen platforms meedelen in de waarde die financiële diensten opleveren.',
-      cards: [
-        {
-          title: 'Extra inkomsten:',
-          body: 'verdien een afgesproken deel van de omzet uit kwalificerende financiering.',
-        },
-        {
-          title: 'Meer waarde voor merchants:',
-          body: 'ondersteun merchants verder dan hun kernactiviteiten in e-commerce.',
-        },
-        {
-          title: 'Sterkere binding:',
-          body: 'bouw een bredere en relevantere platformpropositie.',
-        },
-        {
-          title: 'Nieuwe onderscheidendheid:',
-          body: 'breid je commerce-mogelijkheden uit naar financiële diensten.',
-        },
-      ],
-      closing:
-        'Het commerciële model kan meegroeien met het gebruik door merchants en met succesvolle financieringen.',
-    },
     steps: {
-      eyebrow: '05 · Zo werkt het',
-      heading: 'In drie stappen live.',
+      eyebrow: 'Zo werkt het',
+      heading: 'Zo werkt het',
       items: [
         {
-          title: 'Eén keer integreren.',
-          body: 'Embedded widget of API.',
+          title: 'Stap 1 — Koppelen & monitoren:',
+          body: 'Merchants koppelen hun bank- en boekhoudtools in 2 minuten binnen jouw platform.',
         },
         {
-          title: 'Bied aan in de juiste context.',
-          body: 'Merchants zien aanbiedingen op basis van hun eigen platformdata.',
+          title: 'Stap 2 — Automatische cashflow-trigger:',
+          body: 'PayLTR herkent een aankomend voorraad- of advertentietekort en toont een vooraf gekwalificeerd werkkapitaalaanbod.',
         },
         {
-          title: 'Verdien aan elke gefinancierde lening.',
-          body: 'Uitbetaald binnen 15 dagen nadat PayLTR de gelden heeft ontvangen.',
+          title: 'Stap 3 — Financieren & tot 120 dagen uitstel:',
+          body: 'Meestal binnen 24 uur een besluit; aflossen start pas na maximaal 120 dagen.',
         },
       ],
     },
     cta: {
-      eyebrow: '06 · Aan de slag',
-      heading: 'Breid je platform uit voorbij commerce',
-      body: 'Je platform ondersteunt al hoe merchants werken en groeien. De volgende kans is hen te ondersteunen bij het financieren van die groei. PayLTR levert de embedded financiële infrastructuur daarachter, zonder dat je platform kredietverstrekker hoeft te worden of een eigen kredietorganisatie moet opbouwen.',
+      eyebrow: 'Aan de slag',
+      heading: 'Zet cashflowknelpunten van merchants om in platformgroei.',
+      body: 'Start een laagdrempelige pilot zonder balansrisico en geef je merchants de ademruimte om op te schalen.',
+      button: 'Plan een pilotgesprek',
     },
     form: {
       title: 'Plan een pilotgesprek',

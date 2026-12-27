@@ -1,18 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  Activity,
-  BarChart3,
-  CalendarClock,
-  DollarSign,
-  Globe,
-  Megaphone,
-  Package,
-  Receipt,
-  Shield,
-  Sparkles,
-  Users,
-  Wallet,
-} from 'lucide-react';
 import { CookieBanner } from './components/CookieBanner';
 import { DashboardVisual } from './components/DashboardVisual';
 import { LiveTranslatorWidget } from './components/LiveTranslatorWidget';
@@ -30,10 +16,6 @@ import {
   writeStoredLang,
   type ConsentStatus,
 } from './utils/consent';
-
-const GAP_ICONS = [Package, Receipt, Megaphone, Globe];
-const SOLUTION_ICONS = [Wallet, CalendarClock, BarChart3, Activity];
-const REVENUE_ICONS = [DollarSign, Users, Shield, Sparkles];
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => detectInitialLang());
@@ -148,7 +130,6 @@ export default function App() {
     setLang(nextLang);
     writeStoredLang(nextLang);
 
-    // Keep any existing query params (such as segment/UTM) intact in the URL
     try {
       const url = new URL(window.location.href);
       url.searchParams.set('lang', nextLang);
@@ -209,20 +190,14 @@ export default function App() {
           </a>
 
           <nav className="site-nav" aria-label={dict.navAriaLabel}>
-            <a href="#gap" className="nav-link">
-              {dict.nav.gap}
-            </a>
-            <a href="#solution" className="nav-link">
-              {dict.nav.solution}
-            </a>
-            <a href="#calculator" className="nav-link" onClick={handleScrollToCalculator}>
-              {dict.nav.calculator}
-            </a>
-            <a href="#revenue" className="nav-link">
-              {dict.nav.revenue}
+            <a href="#advantage" className="nav-link">
+              {dict.nav.advantage}
             </a>
             <a href="#how-it-works" className="nav-link">
               {dict.nav.howItWorks}
+            </a>
+            <a href="#calculator" className="nav-link" onClick={handleScrollToCalculator}>
+              {dict.nav.calculator}
             </a>
           </nav>
 
@@ -230,22 +205,22 @@ export default function App() {
             <div className="lang-switch" role="group" aria-label={dict.langSwitchAriaLabel}>
               <button
                 type="button"
-                className={`lang-btn${lang === 'nl' ? ' is-active' : ''}`}
-                aria-pressed={lang === 'nl'}
-                onClick={() => handleLanguageSwitch('nl')}
+                className={`lang-btn${lang === 'en' ? ' is-active' : ''}`}
+                aria-pressed={lang === 'en'}
+                onClick={() => handleLanguageSwitch('en')}
               >
-                NL
+                EN
               </button>
               <span className="lang-sep" aria-hidden="true">
                 |
               </span>
               <button
                 type="button"
-                className={`lang-btn${lang === 'en' ? ' is-active' : ''}`}
-                aria-pressed={lang === 'en'}
-                onClick={() => handleLanguageSwitch('en')}
+                className={`lang-btn${lang === 'nl' ? ' is-active' : ''}`}
+                aria-pressed={lang === 'nl'}
+                onClick={() => handleLanguageSwitch('nl')}
               >
-                EN
+                NL
               </button>
             </div>
             <a
@@ -262,7 +237,7 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* 01. Hero + Problem-to-Offer Band + Dashboard Visual */}
+        {/* A. Hero + B. The Problem & The PayLTR Advantage + Active Dashboard Preview */}
         <section className="hero" id="hero">
           <div className="hero-bg" aria-hidden="true" />
           <div className="container hero-container">
@@ -274,7 +249,17 @@ export default function App() {
                   <span className="text-primary">{dict.hero.headlineAccent}</span>
                 </h1>
                 <div className="hero-sublines">
-                  <p className="hero-subline">{dict.hero.subhead}</p>
+                  <p className="hero-subline">
+                    {dict.hero.subheadPrefix}
+                    <strong className="hero-subline-strong">
+                      {dict.hero.subheadHighlight1}
+                    </strong>
+                    {dict.hero.subheadMiddle}
+                    <strong className="hero-subline-strong">
+                      {dict.hero.subheadHighlight2}
+                    </strong>
+                    {dict.hero.subheadSuffix}
+                  </p>
                 </div>
 
                 <div className="hero-actions">
@@ -300,23 +285,15 @@ export default function App() {
                 <p className="hero-trust-line">{dict.hero.trustLine}</p>
               </div>
 
-              {/* Page 2 Key Highlights */}
-              <div className="hero-stat-grid" aria-label="Key figures">
-                {dict.pageTwoStats.map((stat) => (
-                  <div key={stat.value} className="hero-stat-card">
-                    <span className="hero-stat-value">{stat.value}</span>
-                    <span className="hero-stat-label">{stat.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Problem to Offer Band */}
-              <div className="band-grid" aria-label="Problem and offer">
+              {/* B. The Problem & The PayLTR Advantage */}
+              <div className="band-grid" id="advantage" aria-label="The Problem and The Solution">
                 <article className="band-card">
                   <h2 className="band-card-title">{dict.band.problemTitle}</h2>
                   <ul className="band-list">
                     {dict.band.problemItems.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item.title}>
+                        <strong className="band-item-title">{item.title}</strong> {item.body}
+                      </li>
                     ))}
                   </ul>
                 </article>
@@ -325,116 +302,24 @@ export default function App() {
                   <h2 className="band-card-title">{dict.band.offerTitle}</h2>
                   <ul className="band-list">
                     {dict.band.offerItems.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item.title}>
+                        <strong className="band-item-title">{item.title}</strong> {item.body}
+                      </li>
                     ))}
                   </ul>
                 </article>
               </div>
 
-              {/* Wide dashboard visual with animated blue horizon glow & Illustrative label */}
+              {/* Active Dashboard Preview (labeled Example / Voorbeeld) */}
               <DashboardVisual dict={dict} />
             </div>
-          </div>
-        </section>
-
-        {/* Proof Strip (one statistic only) */}
-        <section className="proof-strip" aria-label="Market statistic">
-          <div className="container">
-            <p className="proof-strip-text">{dict.proof.stat}</p>
           </div>
         </section>
 
         {/* Interactive Revenue Calculator */}
         <RevenueCalculator dict={dict} lang={lang} />
 
-        {/* 02. Growth creates a financing gap */}
-        <section className="section section-white" id="gap">
-          <div className="container">
-            <div className="section-header reveal">
-              <p className="section-eyebrow">{dict.gap.eyebrow}</p>
-              <h2>{dict.gap.heading}</h2>
-              <p className="section-intro">{dict.gap.intro}</p>
-            </div>
-
-            <div className="value-grid">
-              {dict.gap.cards.map((text, idx) => {
-                const Icon = GAP_ICONS[idx];
-                return (
-                  <article key={text} className="card hover-lift reveal">
-                    <span className="icon-box" aria-hidden="true">
-                      <Icon size={20} strokeWidth={1.75} />
-                    </span>
-                    <p className="card-compact-text">{text}</p>
-                  </article>
-                );
-              })}
-            </div>
-
-            <article className="wide-card reveal">
-              <h3>{dict.gap.limitationsTitle}</h3>
-              <p>{dict.gap.limitationsBody}</p>
-            </article>
-          </div>
-        </section>
-
-        {/* 03. Give merchants more ways to finance growth */}
-        <section className="section section-subtle" id="solution">
-          <div className="container">
-            <div className="section-header reveal">
-              <p className="section-eyebrow">{dict.solution.eyebrow}</p>
-              <h2>{dict.solution.heading}</h2>
-              <p className="section-intro">{dict.solution.intro}</p>
-            </div>
-
-            <div className="value-grid">
-              {dict.solution.cards.map((card, idx) => {
-                const Icon = SOLUTION_ICONS[idx];
-                return (
-                  <article key={card.title} className="card hover-lift reveal">
-                    <div className="card-top">
-                      <span className="step-index">{`0${idx + 1}`}</span>
-                      <span className="icon-box" aria-hidden="true">
-                        <Icon size={20} strokeWidth={1.75} />
-                      </span>
-                    </div>
-                    <h3>{card.title}</h3>
-                    <p>{card.body}</p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 04. Turn merchant relationships into new revenue opportunities */}
-        <section className="section section-white" id="revenue">
-          <div className="container">
-            <div className="section-header reveal">
-              <p className="section-eyebrow">{dict.revenue.eyebrow}</p>
-              <h2>{dict.revenue.heading}</h2>
-              <p className="section-intro">{dict.revenue.intro}</p>
-            </div>
-
-            <div className="value-grid">
-              {dict.revenue.cards.map((card, idx) => {
-                const Icon = REVENUE_ICONS[idx];
-                return (
-                  <article key={card.title} className="card hover-lift reveal">
-                    <span className="icon-box" aria-hidden="true">
-                      <Icon size={20} strokeWidth={1.75} />
-                    </span>
-                    <h3>{card.title}</h3>
-                    <p>{card.body}</p>
-                  </article>
-                );
-              })}
-            </div>
-
-            <p className="section-closing-bar reveal">{dict.revenue.closing}</p>
-          </div>
-        </section>
-
-        {/* 05. Live in three steps */}
+        {/* C. How It Works */}
         <section className="section section-subtle" id="how-it-works">
           <div className="container">
             <div className="section-header reveal">
@@ -464,7 +349,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 06. Final CTA & Form */}
+        {/* D. Bottom Call-to-Action & Partner Form */}
         <section className="section section-white" id="pilot-form">
           <div className="container">
             <div className="form-layout">
@@ -472,6 +357,17 @@ export default function App() {
                 <p className="section-eyebrow">{dict.cta.eyebrow}</p>
                 <h2>{dict.cta.heading}</h2>
                 <p className="form-lead">{dict.cta.body}</p>
+                <div className="cta-booking-wrap">
+                  <a
+                    href={bookingHref}
+                    target="_blank"
+                    rel="noopener"
+                    className="btn btn-primary btn-lg"
+                    id="bottom-booking-link"
+                  >
+                    {dict.cta.button}
+                  </a>
+                </div>
               </div>
 
               <PartnerForm
