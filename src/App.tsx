@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CookieBanner } from './components/CookieBanner';
 import { DashboardVisual } from './components/DashboardVisual';
 import { LiveTranslatorWidget } from './components/LiveTranslatorWidget';
+import { N8nChatBubble } from './components/N8nChatBubble';
 import { PartnerForm } from './components/PartnerForm';
 import { RevenueCalculator } from './components/RevenueCalculator';
 import { BOOKING_URL, COOKIE_URL, PRIVACY_URL, isRealWebUrl } from './config/constants';
@@ -426,6 +427,8 @@ export default function App() {
       />
 
       <LiveTranslatorWidget dict={dict} lang={lang} />
+
+      <N8nChatBubble />
     </>
   );
 }

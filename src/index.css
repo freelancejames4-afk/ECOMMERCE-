@@ -1459,7 +1459,7 @@ body.has-cookie-banner {
 .translator-fab {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: 92px;
   z-index: 50;
   display: inline-flex;
   align-items: center;
@@ -1479,7 +1479,7 @@ body.has-cookie-banner {
 }
 
 body.has-cookie-banner .translator-fab {
-  bottom: 168px;
+  bottom: 236px;
 }
 
 .translator-fab:hover {
@@ -1813,7 +1813,7 @@ body.has-cookie-banner .translator-fab {
   }
 
   .translator-fab {
-    right: 20px;
+    right: 96px;
     bottom: 20px;
   }
 
@@ -2281,5 +2281,62 @@ body.has-cookie-banner .translator-fab {
 #advantage {
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
+
+/* ==========================================================================
+   n8n Chat Bubble — PayLTR Brand Theme
+   ========================================================================== */
+
+:root,
+#n8n-chat-root {
+  --chat--font-family: var(--font-sans);
+  --chat--color--primary: #3366ff;
+  --chat--color--primary-shade-50: #2452de;
+  --chat--color--primary--shade-100: #1d44c2;
+  --chat--color--secondary: #3366ff;
+  --chat--color-secondary-shade-50: #2452de;
+  --chat--color-dark: #0b1b3a;
+  --chat--color-white: #ffffff;
+  --chat--color-light: #f5f7fc;
+  --chat--color-light-shade-50: #eef3ff;
+  --chat--color-light-shade-100: #e1e7f3;
+  --chat--color-medium: #c9d4e8;
+  --chat--color-disabled: #94a3b8;
+  --chat--color-typing: #52617d;
+
+  --chat--header--background: #0b1b3a;
+  --chat--header--color: #ffffff;
+  --chat--header--border-bottom: 1px solid rgba(116, 154, 255, 0.28);
+  --chat--subtitle--font-size: 0.8125rem;
+  --chat--subtitle--line-height: 1.4;
+
+  --chat--body--background: #f5f7fc;
+  --chat--footer--background: #ffffff;
+  --chat--footer--border-top: 1px solid #e1e7f3;
+  --chat--footer--color: #52617d;
+
+  --chat--message--bot--background: #ffffff;
+  --chat--message--bot--color: #1b2a47;
+  --chat--message--bot--border: 1px solid #e1e7f3;
+  --chat--message--user--background: #3366ff;
+  --chat--message--user--color: #ffffff;
+
+  --chat--input--background: #ffffff;
+  --chat--input--text-color: #0b1b3a;
+  --chat--input--send--button--background: #3366ff;
+  --chat--input--send--button--background-hover: #2452de;
+  --chat--input--send--button--color: #ffffff;
+
+  --chat--toggle--background: #3366ff;
+  --chat--toggle--hover--background: #2452de;
+  --chat--toggle--active--background: #0b1b3a;
+  --chat--toggle--color: #ffffff;
+
+  --chat--window--border: 1px solid #e1e7f3;
+  --chat--window--border-radius: 16px;
+  --chat--window--right: 20px;
+  --chat--window--bottom: 20px;
+  --chat--window--z-index: 65;
+}
+
 
 
